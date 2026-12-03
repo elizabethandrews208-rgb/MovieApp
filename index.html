@@ -1,103 +1,153 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cinemora – Discover Your Next Favourite Movie</title>
-<meta name="description" content="Browse movies by genre, read synopses, watch demo trailers and save favourites to your list.">
+<title>Chatterly – Talk to Anyone, Anywhere</title>
+<meta name="description" content="A colourful chat app with conversations, emoji, photo sharing and a live room that syncs across your browser tabs.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <a class="brand" href="#top"><span class="logo" aria-hidden="true">🎬</span>Cinemora</a>
-  <nav aria-label="Main"><a href="#genres">Genres</a><a href="#browse">Browse</a><a href="#mylist">My list <span class="badge" id="listCount">0</span></a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gMain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c5ce7"/><stop offset="1" stop-color="#00cec9"/></linearGradient>
+    <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6fb5"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient>
+    <linearGradient id="gSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ffa62b"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">💬</span>Chatterly</a>
+  <nav aria-label="Main"><a href="#chat">Open chat</a><a href="#features">Features</a><a href="#tips">Tips</a></nav>
 </header>
 
 <main id="top">
-  <!-- HERO CAROUSEL (filled by script) -->
-  <section class="hero" aria-roledescription="carousel" aria-label="Featured movies">
-    <div class="slides" id="slides"></div>
-    <div class="hero-ctl">
-      <button class="arrow" id="prev" aria-label="Previous movie">‹</button>
-      <div class="dots" id="dots" role="group" aria-label="Choose a featured movie"></div>
-      <button class="arrow" id="next" aria-label="Next movie">›</button>
-    </div>
-  </section>
-
-  <!-- GENRES -->
-  <section class="sec" id="genres">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">Explore</span><h2>Pick your mood</h2></div>
-      <div class="tiles" id="tiles"></div>
-    </div>
-  </section>
-
-  <!-- BROWSE -->
-  <section class="sec alt" id="browse">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">Browse</span><h2>All movies</h2></div>
-      <div class="tools">
-        <input id="q" type="search" placeholder="Search titles, cast or directors" aria-label="Search movies">
-        <select id="sort" aria-label="Sort movies">
-          <option value="pop">Featured order</option><option value="rating">Top rated</option><option value="new">Newest</option><option value="az">A to Z</option>
-        </select>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">✨ Free demo · Works in your browser</span>
+        <h1>Conversations that feel <em>alive.</em></h1>
+        <p>Chat with friendly contacts, share photos, react with emoji and join a live room that syncs across your open tabs.</p>
+        <a class="btn" href="#chat">Start chatting</a>
+        <a class="btn ghost" href="#features">See features</a>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Genres"></div>
-      <p class="count" id="resultCount" aria-live="polite"></p>
-      <div class="grid" id="grid"></div>
-      <p class="none" id="none" hidden>No movies match your search. Try another title or genre.</p>
+      <div class="hero-art">
+        <svg viewBox="0 0 520 460" role="img" aria-label="A phone showing a colourful chat with message bubbles and emoji reactions">
+          <circle cx="260" cy="230" r="205" fill="#fff" opacity=".13"/>
+          <rect x="140" y="30" width="240" height="400" rx="38" fill="#171a3d"/>
+          <rect x="152" y="54" width="216" height="352" rx="24" fill="#fff"/>
+          <rect x="152" y="54" width="216" height="58" rx="24" fill="url(#gMain)"/><rect x="152" y="90" width="216" height="22" fill="url(#gMain)"/>
+          <circle cx="184" cy="84" r="16" fill="#ffe066"/><circle cx="184" cy="80" r="6" fill="#fff"/><path d="M172 94a12 12 0 0 1 24 0z" fill="#fff"/>
+          <rect x="210" y="74" width="80" height="9" rx="4" fill="#fff"/><rect x="210" y="90" width="48" height="7" rx="3" fill="#fff" opacity=".7"/>
+          <rect x="168" y="130" width="116" height="34" rx="16" fill="#eceaff"/><rect x="182" y="143" width="80" height="8" rx="4" fill="#a49cf0"/>
+          <rect x="236" y="176" width="116" height="48" rx="16" fill="url(#gMain)"/><rect x="250" y="190" width="84" height="8" rx="4" fill="#fff"/><rect x="250" y="206" width="52" height="8" rx="4" fill="#fff" opacity=".7"/>
+          <rect x="168" y="238" width="132" height="34" rx="16" fill="#eceaff"/><rect x="182" y="251" width="96" height="8" rx="4" fill="#a49cf0"/>
+          <rect x="262" y="286" width="90" height="34" rx="16" fill="url(#gMain)"/><text x="288" y="310" font-size="20">😂</text>
+          <rect x="168" y="334" width="184" height="42" rx="21" fill="#f1efff"/><circle cx="332" cy="355" r="15" fill="url(#gPink)"/><path d="M326 355h12M333 349l6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="186" y="351" width="80" height="8" rx="4" fill="#cfc9f6"/>
+          <g font-size="38"><text x="64" y="120">❤️</text><text x="402" y="150">👍</text><text x="420" y="320">🎉</text><text x="70" y="330">✨</text></g>
+          <g fill="url(#gSun)"><circle cx="440" cy="70" r="9"/><circle cx="62" cy="230" r="8"/></g>
+        </svg>
+      </div>
     </div>
   </section>
 
-  <!-- COMING SOON BANNER -->
-  <section class="wrap soon-sec">
-    <div class="soon">
-      <div class="soon-art" id="soonArt" aria-hidden="true"></div>
-      <div class="soon-in"><span class="eyebrow light">Every Friday</span><h2>New stories land weekly</h2><p>Save the films you love to your list and never lose track of what to watch next.</p><a class="btn white" href="#browse">Find something to watch</a></div>
-    </div>
-  </section>
-
-  <!-- MY LIST -->
-  <section class="sec" id="mylist">
+  <!-- CHAT APP -->
+  <section class="sec" id="chat">
     <div class="wrap">
-      <div class="head"><span class="eyebrow">Your picks</span><h2>My list</h2></div>
-      <div class="grid" id="listGrid"></div>
-      <div class="empty" id="listEmpty"><div class="ill" id="emptyArt" aria-hidden="true"></div><p>Your list is empty. Tap “+ My list” on any movie to save it here.</p><a class="btn sm" href="#browse">Browse movies</a></div>
+      <div class="head"><span class="eyebrow">Try it now</span><h2>Say hello</h2><p>Pick a conversation and type a message. Open this page in a second tab to talk in the Live Room.</p></div>
+
+      <div class="app" id="app">
+        <aside class="side" aria-label="Conversations">
+          <div class="mebar">
+            <div class="me-av" id="meAv" aria-hidden="true"></div>
+            <label class="me-name">Your name<input id="myName" maxlength="20" placeholder="Your name" autocomplete="nickname"></label>
+          </div>
+          <input id="search" class="search" type="search" placeholder="Search conversations" aria-label="Search conversations">
+          <ul class="convos" id="convos"></ul>
+        </aside>
+
+        <section class="panel" aria-label="Chat">
+          <header class="p-head">
+            <button class="back" id="back" aria-label="Back to conversations">‹</button>
+            <div class="p-av" id="pAv" aria-hidden="true"></div>
+            <div class="p-title"><b id="pName"></b><span id="pStatus"></span></div>
+            <button class="icon" id="clear" title="Clear this chat" aria-label="Clear this chat">🗑</button>
+          </header>
+
+          <div class="msgs" id="msgs" role="log" aria-live="polite" aria-label="Messages"></div>
+          <div class="typing" id="typing" hidden><span></span><span></span><span></span><em id="typingWho"></em></div>
+
+          <form class="composer" id="form" autocomplete="off">
+            <div class="emoji-pop" id="emojiPop" hidden role="group" aria-label="Emoji"></div>
+            <button type="button" class="icon" id="emojiBtn" aria-label="Add emoji" aria-expanded="false">😊</button>
+            <label class="icon attach" title="Send a photo" aria-label="Send a photo">📷<input type="file" id="photo" accept="image/*" hidden></label>
+            <input id="text" placeholder="Type a message" aria-label="Message" maxlength="500">
+            <button class="send" type="submit" aria-label="Send">➤</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="sec alt" id="features">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Features</span><h2>Everything a good chat needs</h2></div>
+      <div class="cards">
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Several chat bubbles"><rect width="300" height="180" fill="#efecff"/><rect x="40" y="30" width="140" height="44" rx="20" fill="url(#gMain)"/><rect x="120" y="86" width="140" height="44" rx="20" fill="url(#gPink)"/><rect x="40" y="136" width="100" height="30" rx="15" fill="#fff" stroke="#d6d0ff" stroke-width="3"/><g fill="#fff"><circle cx="70" cy="52" r="5"/><circle cx="90" cy="52" r="5"/><circle cx="110" cy="52" r="5"/></g></svg></div>
+          <h3>Many conversations</h3><p>Switch between friends and groups. Unread badges tell you who replied.</p>
+        </article>
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="A photo and emoji reaction"><rect width="300" height="180" fill="#e8fffb"/><rect x="70" y="24" width="160" height="116" rx="16" fill="#fff" stroke="#bff3ea" stroke-width="3"/><rect x="82" y="36" width="136" height="92" rx="10" fill="url(#gMain)"/><circle cx="118" cy="68" r="14" fill="url(#gSun)"/><path d="M82 128l42-40 30 28 20-18 44 30z" fill="#fff" opacity=".85"/><text x="196" y="30" font-size="34">❤️</text></svg></div>
+          <h3>Photos and emoji</h3><p>Share pictures, pick from the emoji panel and double-tap a message to react.</p>
+        </article>
+        <article class="card">
+          <div class="pic"><svg viewBox="0 0 300 180" role="img" aria-label="Two browser windows connected"><rect width="300" height="180" fill="#fff4ea"/><rect x="26" y="40" width="108" height="86" rx="12" fill="#fff" stroke="#ffd2ad" stroke-width="3"/><rect x="166" y="54" width="108" height="86" rx="12" fill="#fff" stroke="#ffd2ad" stroke-width="3"/><rect x="26" y="40" width="108" height="20" rx="10" fill="url(#gPink)"/><rect x="166" y="54" width="108" height="20" rx="10" fill="url(#gMain)"/><path d="M134 84h32" stroke="#ff9a5c" stroke-width="5" stroke-dasharray="6 6" stroke-linecap="round"/><rect x="40" y="76" width="56" height="12" rx="6" fill="#ffd9c0"/><rect x="180" y="92" width="62" height="12" rx="6" fill="#cfc9f6"/></svg></div>
+          <h3>Live room</h3><p>Messages sync instantly between tabs, so you can test a real conversation alone.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="sec" id="tips">
+    <div class="wrap split">
+      <div class="tips-art">
+        <svg viewBox="0 0 480 400" role="img" aria-label="Friends chatting happily around a speech bubble">
+          <rect x="10" y="10" width="460" height="380" rx="34" fill="url(#gMain)"/>
+          <circle cx="410" cy="70" r="80" fill="#ffe066" opacity=".35"/><circle cx="60" cy="350" r="90" fill="#ff6fb5" opacity=".35"/>
+          <path d="M110 70h260a26 26 0 0 1 26 26v100a26 26 0 0 1-26 26H250l-52 44v-44H110a26 26 0 0 1-26-26V96a26 26 0 0 1 26-26z" fill="#fff"/>
+          <g fill="#6c5ce7"><circle cx="190" cy="146" r="12"/><circle cx="240" cy="146" r="12"/><circle cx="290" cy="146" r="12"/></g>
+          <g transform="translate(60 290)"><circle cx="36" cy="36" r="36" fill="#ffe066"/><circle cx="36" cy="30" r="12" fill="#fff"/><path d="M14 64a22 22 0 0 1 44 0z" fill="#fff"/></g>
+          <g transform="translate(200 300)"><circle cx="36" cy="36" r="36" fill="#ff6fb5"/><circle cx="36" cy="30" r="12" fill="#fff"/><path d="M14 64a22 22 0 0 1 44 0z" fill="#fff"/></g>
+          <g transform="translate(340 290)"><circle cx="36" cy="36" r="36" fill="#55efc4"/><circle cx="36" cy="30" r="12" fill="#fff"/><path d="M14 64a22 22 0 0 1 44 0z" fill="#fff"/></g>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Tips</span>
+        <h2>Get the most out of it</h2>
+        <ul class="tips">
+          <li><span>1</span><div><h3>Set your name</h3><p>Your name shows up in the Live Room so others know it’s you.</p></div></li>
+          <li><span>2</span><div><h3>Open two tabs</h3><p>Type in the Live Room in one tab and watch it appear in the other.</p></div></li>
+          <li><span>3</span><div><h3>Double-tap to react</h3><p>Double-click any message to add or remove a ❤️.</p></div></li>
+          <li><span>4</span><div><h3>Keep it private</h3><p>This demo stores chats only on your device. Nothing is sent to a server.</p></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="brand" href="#top"><span class="logo" aria-hidden="true">🎬</span>Cinemora</a>
-    <small>Demo app. All films, names and posters are fictional. Your list is saved on this device only.</small>
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">💬</span>Chatterly</a>
+    <small>Demo app: contacts are simulated and chats stay in your browser.</small>
   </div>
 </footer>
-
-<!-- DETAILS DIALOG -->
-<dialog id="dlg" aria-labelledby="dTitle">
-  <button class="x" id="dClose" aria-label="Close details">✕</button>
-  <div class="trailer" id="trailer">
-    <div class="t-art" id="tArt" aria-hidden="true"></div>
-    <button class="play" id="play" aria-label="Play demo trailer">▶</button>
-    <div class="t-bar" aria-hidden="true"><span id="tProg"></span></div>
-    <span class="t-label" id="tLabel">Demo trailer</span>
-  </div>
-  <div class="d-grid">
-    <div class="d-poster" id="dPoster"></div>
-    <div class="d-info">
-      <h2 id="dTitle"></h2>
-      <p class="meta" id="dMeta"></p>
-      <p class="tags" id="dTags"></p>
-      <p id="dSyn"></p>
-      <p class="credits"><b>Director:</b> <span id="dDir"></span></p>
-      <p class="credits"><b>Cast:</b> <span id="dCast"></span></p>
-      <div class="d-actions"><button class="btn" id="dList"></button><button class="btn ghost" id="dDone">Close</button></div>
-    </div>
-  </div>
-</dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
 </body>
-</html>
+</html> 
