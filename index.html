@@ -1,0 +1,103 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinemora – Discover Your Next Favourite Movie</title>
+<meta name="description" content="Browse movies by genre, read synopses, watch demo trailers and save favourites to your list.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">🎬</span>Cinemora</a>
+  <nav aria-label="Main"><a href="#genres">Genres</a><a href="#browse">Browse</a><a href="#mylist">My list <span class="badge" id="listCount">0</span></a></nav>
+</header>
+
+<main id="top">
+  <!-- HERO CAROUSEL (filled by script) -->
+  <section class="hero" aria-roledescription="carousel" aria-label="Featured movies">
+    <div class="slides" id="slides"></div>
+    <div class="hero-ctl">
+      <button class="arrow" id="prev" aria-label="Previous movie">‹</button>
+      <div class="dots" id="dots" role="group" aria-label="Choose a featured movie"></div>
+      <button class="arrow" id="next" aria-label="Next movie">›</button>
+    </div>
+  </section>
+
+  <!-- GENRES -->
+  <section class="sec" id="genres">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Explore</span><h2>Pick your mood</h2></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <!-- BROWSE -->
+  <section class="sec alt" id="browse">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Browse</span><h2>All movies</h2></div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search titles, cast or directors" aria-label="Search movies">
+        <select id="sort" aria-label="Sort movies">
+          <option value="pop">Featured order</option><option value="rating">Top rated</option><option value="new">Newest</option><option value="az">A to Z</option>
+        </select>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Genres"></div>
+      <p class="count" id="resultCount" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <p class="none" id="none" hidden>No movies match your search. Try another title or genre.</p>
+    </div>
+  </section>
+
+  <!-- COMING SOON BANNER -->
+  <section class="wrap soon-sec">
+    <div class="soon">
+      <div class="soon-art" id="soonArt" aria-hidden="true"></div>
+      <div class="soon-in"><span class="eyebrow light">Every Friday</span><h2>New stories land weekly</h2><p>Save the films you love to your list and never lose track of what to watch next.</p><a class="btn white" href="#browse">Find something to watch</a></div>
+    </div>
+  </section>
+
+  <!-- MY LIST -->
+  <section class="sec" id="mylist">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Your picks</span><h2>My list</h2></div>
+      <div class="grid" id="listGrid"></div>
+      <div class="empty" id="listEmpty"><div class="ill" id="emptyArt" aria-hidden="true"></div><p>Your list is empty. Tap “+ My list” on any movie to save it here.</p><a class="btn sm" href="#browse">Browse movies</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">🎬</span>Cinemora</a>
+    <small>Demo app. All films, names and posters are fictional. Your list is saved on this device only.</small>
+  </div>
+</footer>
+
+<!-- DETAILS DIALOG -->
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="x" id="dClose" aria-label="Close details">✕</button>
+  <div class="trailer" id="trailer">
+    <div class="t-art" id="tArt" aria-hidden="true"></div>
+    <button class="play" id="play" aria-label="Play demo trailer">▶</button>
+    <div class="t-bar" aria-hidden="true"><span id="tProg"></span></div>
+    <span class="t-label" id="tLabel">Demo trailer</span>
+  </div>
+  <div class="d-grid">
+    <div class="d-poster" id="dPoster"></div>
+    <div class="d-info">
+      <h2 id="dTitle"></h2>
+      <p class="meta" id="dMeta"></p>
+      <p class="tags" id="dTags"></p>
+      <p id="dSyn"></p>
+      <p class="credits"><b>Director:</b> <span id="dDir"></span></p>
+      <p class="credits"><b>Cast:</b> <span id="dCast"></span></p>
+      <div class="d-actions"><button class="btn" id="dList"></button><button class="btn ghost" id="dDone">Close</button></div>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
